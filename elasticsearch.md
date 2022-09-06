@@ -56,3 +56,27 @@ client.transport.ping_timeout: 60s
 http.cors.enabled: true
 http.cors.allow-origin: "*"
 ```
+## clear history
+### cat every-month.sh 
+```
+#!/bin/bash
+set -x
+
+nowyear=$(date +%Y)
+year=$(date +%Y)
+two=$(expr $year - 1)
+
+zero=0
+mon=$(date +%m)
+one=$(expr $mon - 3)
+
+if [ $one -lt 10 ]; then
+        splice=$zero$one
+else
+        splice=$one
+fi
+if [ $mon -gt 3 ]; then
+        curl -XDELETE 'http://localhost:9200/logstash*'$two'*'
+fi
+curl -XDELETE 'http://localhost:9200/logstash*'$nowyear'.'$splice'*'
+```
