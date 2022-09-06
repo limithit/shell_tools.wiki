@@ -1,0 +1,62 @@
+And add a section within /etc/fail2ban/jail.conf with:
+```
+[nginxno404]
+enabled = true
+port = http,https
+filter = nginx-not-found
+action = iptables[name=nginxno404, port=http, protocol=tcp]
+logpath  = /var/log/nginx/*access.log
+bantime = 72h
+findtime = 1h
+logencoding=utf-8
+maxretry = 5
+
+[nginx-modsecurity]
+enabled = true
+port = http,https
+filter = nginx-modsecurity
+logpath = /var/log/nginx/*error.log
+maxretry = 3
+logencoding = utf-8
+bantime = 72h
+findtime = 1h
+
+[nginx-naxsi]
+enabled = true
+port = http,https
+filter = nginx-naxsi
+logpath = /var/log/nginx/*error.log
+maxretry = 6
+```
+Very simple, create /etc/fail2ban/filter.d/nginx-naxsi.conf with:
+```
+[INCLUDES]
+before = common.conf
+[Definition]
+failregex = NAXSI_FMT: ip=<HOST>&server=.*&uri=.*&learning=0
+            NAXSI_FMT: ip=<HOST>.*&config=block
+ignoreregex = NAXSI_FMT: ip=<HOST>.*&config=learning
+```
+Very simple, create /etc/fail2ban/filter.d/nginx-not-found.conf with:
+```
+[Definition]
+failregex = ^<HOST>.*"(GET|POST).*" (444|400) .*$
+ignoreregex =
+```
+Very simple, create /etc/fail2ban/filter.d/nginx-modsecurity.conf with:
+```
+# modsecurity v3.0.7
+# Fail2Ban nginx-modsec filter
+
+[INCLUDES]
+
+before = common.conf
+
+[Definition]
+
+#failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)\]\s*)*Access denied with code [45]\d\d
+
+failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)\]\s*)*Access denied with code 403
+
+ignoreregex = 
+```
