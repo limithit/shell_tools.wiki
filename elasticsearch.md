@@ -1,6 +1,6 @@
 # cluster
 ## node  es-01
-``
+```
 cluster.name: my-application
 node.name: es-01
 node.master: true
