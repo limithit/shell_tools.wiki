@@ -9,4 +9,8 @@ tshark -i enp5s2 -n -T fields -e dns.qry.name src port 53 and host 10.66.240.6
 
 tshark -s 512 -i eth0 -n -f 'tcp dst port 80 ' -Y 'http.host and http.request.uri' -T fields -e http.host -e http.request.uri -l | tr -d '\t'
 
+tcpdump -i eth1 -l -s 0 -w - dst port 80 | strings | grep -i user-agent | grep -i -E 'bot|crawler|slurp|spider'
+
+find /var/log/ -newermt "2017-2-15 15:00:00" ! -newermt "2017-2-15 17:00:00" -type f -print 
+
 ```
