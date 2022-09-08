@@ -1,4 +1,4 @@
-# cluster
+# Cluster Configuration
 ## node  es-01
 ```
 cluster.name: my-application
