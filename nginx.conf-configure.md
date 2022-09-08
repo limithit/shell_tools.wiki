@@ -69,6 +69,13 @@ http {
                 proxy_pass http://portal_server/;
                 proxy_http_version 1.1;
         }
+            location ~ .*login* {
+            allow 192.168.0.0/16;
+            deny all;
+                include options.conf;
+                proxy_pass http://portal_server/;
+                proxy_http_version 1.1;
+        }
  }
 
 ```
