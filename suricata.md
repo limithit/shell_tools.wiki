@@ -30,7 +30,7 @@
 # systemctl enable logstash
 # systemctl enable evebox
 ```
-# vim /etc/logstash/conf.d/suricata.conf  
+### vim /etc/logstash/conf.d/suricata.conf  
 ```
 input {
   file {
