@@ -1,4 +1,4 @@
-```
+```nginx
 user nginx;
 worker_processes auto;
 error_log /var/log/nginx/error.log;
@@ -76,6 +76,14 @@ http {
                 proxy_pass http://portal_server/;
                 proxy_http_version 1.1;
         }
+                error_page 403 404  /403.html;
+                location = /403.html{
+                root /usr/share/nginx/html;
+              }
+                error_page 500  /500.html;
+                location = /500.html{
+                root /usr/share/nginx/html;
+              }    
  }
 
 ```
