@@ -88,7 +88,7 @@ http {
 
 ```
 options.conf
-```
+```nginx
 if ($request_method = OPTIONS) {
                         set $all_hear "Content-Type,Accept,User-Agent,X-Requested-With,Cache-Control,Authorization,Host,Pragma,Access-Control-Request-Method,companycode,merchantcode,Origin,Sec-Fetch-Mode,Referer,Accept-Language,XSRF-TOKEN,Access-Control-Allow-Origin,Access-Control-Request-Headers,${http_access_control_request_headers}";
                         add_header 'Access-Control-Allow-Origin' $http_origin;
