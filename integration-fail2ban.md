@@ -4,7 +4,6 @@ And add a section within /etc/fail2ban/jail.conf with:
 enabled = true
 port = http,https
 filter = nginx-not-found
-action = iptables[name=nginxno404, port=http, protocol=tcp]
 logpath  = /var/log/nginx/*access.log
 bantime = 72h
 findtime = 1h
