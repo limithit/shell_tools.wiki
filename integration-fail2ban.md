@@ -39,8 +39,11 @@ ignoreregex = NAXSI_FMT: ip=<HOST>.*&config=learning
 Very simple, create /etc/fail2ban/filter.d/nginx-not-found.conf with:
 ```
 [Definition]
-failregex = ^<HOST>.*"(GET|POST).*" (444|400) .*$
-ignoreregex =
+#failregex = ^<HOST>.*"(GET|POST).*" (444|400) .*$
+ failregex = ^<HOST>.*"(GET|POST).*" [45]\d\d .*$
+#ignoreregex = 
+ ignoreregex = /favicon.ico
+
 ```
 Very simple, create /etc/fail2ban/filter.d/nginx-modsecurity.conf with:
 ```
