@@ -92,7 +92,7 @@ set print union <on/off>
 
 p string+n显示偏移n后的字符串内容，这个使用起来也是比较方便的
 ```
-# 补充
+# Supplementary part
 ```
 GDB概述
 GDB是GNU开源组织发布的一个强大的UNIX下的程序调试工具。或许，各位比较喜欢那种图形界面方式的，像VC、BCB等IDE的调试，但如果你是在 UNIX平台下做软件，你会发现GDB这个调试工具有比VC、BCB的图形化调试器更强大的功能。所谓“寸有所长，尺有所短”就是这个道理。
