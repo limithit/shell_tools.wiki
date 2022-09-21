@@ -1,5 +1,7 @@
 # CFLAGS
-所需的确切标志取决于所使用的编译器。如果你使用GCC，标志-g可以使调试符号包括在内。此外，使用-O0禁用编译器优化将使调试器的输出更容易理解。
+The exact flags required depend on the compiler used. If you use GCC, the flag -g enables the inclusion of debugging symbols. Additionally disabling compiler optimization using -O0 will make the debugger output easier to understand.
+
+所需的flag取决于所使用的编译器。如果你使用GCC，flag -g可以使调试符号包括在内。此外，使用-O0禁用编译器优化将使调试器的输出更容易理解。
 
 CFLAGS="-g -O0" ./configure ....
 ```
