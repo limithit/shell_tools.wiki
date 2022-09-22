@@ -63,7 +63,12 @@ http {
 
           access_log /var/log/nginx/workstation_access.log;
           error_log /var/log/nginx/workstation_error.log;
-        location /{
+
+              location = /favicon.ico {
+                log_not_found   off;
+                access_log off;
+        }
+              location /{
                 client_max_body_size 100m;
                 include options.conf;
                 proxy_pass http://portal_server/;
