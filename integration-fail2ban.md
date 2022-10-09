@@ -26,6 +26,16 @@ port = http,https
 filter = nginx-naxsi
 logpath = /var/log/nginx/*error.log
 maxretry = 6
+
+[nginx-response-body]
+enabled = true
+port = http,https
+filter = nginx-response-body
+logpath  = /var/log/nginx/*access.log
+bantime = 72h
+findtime = 1h
+logencoding=utf-8
+maxretry = 5
 ```
 Very simple, create /etc/fail2ban/filter.d/nginx-naxsi.conf with:
 ```
@@ -61,4 +71,14 @@ failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)
 #failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)\]\s*)*Access denied with code 403
 
 ignoreregex = 
+```
+`--add-module=ngx_http_response_body_module`
+```
+nginx-respose-body.conf
+
+[Definition]
+  
+failregex = ^<HOST>.*incorrect.*$
+
+ignoreregex =
 ```
