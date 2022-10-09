@@ -72,7 +72,7 @@ failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)
 
 ignoreregex = 
 ```
-`--add-module=ngx_http_response_body_module`
+`--add-module=ngx_http_response_body_module` According to the response body, prevent the account password from being cracked
 ```
 nginx-respose-body.conf
 
