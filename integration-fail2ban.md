@@ -76,7 +76,7 @@ ignoreregex =
 ```
 nginx.conf
  http {
- log_format  main  escape=json '$remote_addr - $remote_user [$time_local] "$request"  "[$response_body]"'
+ log_format  main  escape=json '$remote_addr - $remote_user [$time_local] "$request" "$request_body"  "[$response_body]"'
                       '$status $body_bytes_sent "$http_referer" '
                       '"$http_user_agent" "$http_x_forwarded_for"';
 ...
