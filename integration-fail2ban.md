@@ -31,7 +31,7 @@ maxretry = 6
 enabled = true
 port = http,https
 filter = nginx-response-body
-logpath  = /var/log/nginx/*access.log
+logpath  = /var/log/nginx/login.log
 bantime = 72h
 findtime = 1h
 logencoding=utf-8
@@ -73,6 +73,21 @@ failregex = (?: \[client <HOST>\]) ModSecurity:\s+(?:\[(?:\w+ \"[^\"]*\"|[^\]]*)
 ignoreregex = 
 ```
 `--add-module=ngx_http_response_body_module` According to the response body, prevent the account password from being cracked
+```
+nginx.conf
+ http {
+ log_format  main  escape=json '$remote_addr - $remote_user [$time_local] "$request"  "[$response_body]"'
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+...
+location / {
+ if ($document_uri ~* "login"){
+    access_log /var/log/nginx/login.log main;
+  }
+}
+....
+}
+```
 ```
 nginx-respose-body.conf
 
