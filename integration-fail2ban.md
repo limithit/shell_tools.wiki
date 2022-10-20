@@ -81,9 +81,17 @@ nginx.conf
                       '"$http_user_agent" "$http_x_forwarded_for"';
 ...
 location / {
- if ($document_uri ~* "login"){
-    access_log /var/log/nginx/login.log main;
-  }
+                        set $flag 0;
+                if ($document_uri ~* "login"){
+                        set $flag "${flag}1";
+                }
+                if ($request_method = POST ) {
+                        set $flag "${flag}2";
+                 }
+                  if ($flag = "012"){
+                 access_log /var/log/nginx/login.log main;
+                 }
+
 }
 ....
 }
