@@ -3,7 +3,7 @@ user nginx;
 worker_processes auto;
 error_log /var/log/nginx/error.log;
 pid /run/nginx.pid;
-
+worker_rlimit_nofile   10240;
 events {
     worker_connections 1024;
 }
