@@ -1,4 +1,4 @@
-openvpn-install.sh 
+[openvpn-install.sh ](https://github.com/Nyr/wireguard-install)
 cat /etc/openvpn/server/server.conf
 ```
 local 10.0.0.59
