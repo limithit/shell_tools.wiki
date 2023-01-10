@@ -119,7 +119,6 @@ output {
 ```
 ```
 # systemctl start elasticsearch
-# chmod -R 755 /etc/logstash
 # chmod -R 777 /usr/local/var/log
 # systemctl start logstash
 # cp /etc/evebox/evebox.yaml.example /etc/eve/evebox.yaml
