@@ -153,10 +153,10 @@ EOF
     }
 ```
 
-# create capture-filter.conf
+# create capture-filter.bpf 
 
 ```
-cat > capture-filter.conf <<EOF
+cat > capture-filter.bpf <<EOF
 not (host 40.73.xx.xx or 146.56.xx.xx or net 10.0.0.0/8 or port 9999)
 EOF
 ```
