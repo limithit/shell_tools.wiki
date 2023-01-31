@@ -151,8 +151,13 @@ output {
     }
 ```
 
-# capture-filter
-`not (host 40.73.xx.xx or 146.56.xx.xx or net 10.0.0.0/8 or port 9999)`
+# capture-filter.conf
+
+```
+cat > capture-filter.conf << EOF
+not (host 40.73.xx.xx or 146.56.xx.xx or net 10.0.0.0/8 or port 9999)
+EOF
+```
 ```
 /usr/local/bin/suricata -c /usr/local/etc/suricata/suricata.yaml  -i eth0 -F /usr/local/etc/suricata/capture-filter.bpf >> /dev/null 2>&1 &
 ```
