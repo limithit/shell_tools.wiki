@@ -32,6 +32,7 @@
 ```
 ### vim /etc/logstash/conf.d/suricata.conf  
 ```
+cat > /etc/logstash/conf.d/suricata.conf <<EOF
 input {
   file {
     path => ["/usr/local/var/log/suricata/*.json"]
@@ -115,7 +116,8 @@ output {
       template => "/etc/logstash/elasticsearch7-template.json"                                                                                                                                                                                              
     }                                                                                                                                                                                                                                                       
   }                                                                                                                                                                                                                                                         
-}                                             
+}
+EOF                                            
 ```
 ```
 # systemctl start elasticsearch
@@ -154,7 +156,7 @@ output {
 # capture-filter.conf
 
 ```
-cat > capture-filter.conf << EOF
+cat > capture-filter.conf <<EOF
 not (host 40.73.xx.xx or 146.56.xx.xx or net 10.0.0.0/8 or port 9999)
 EOF
 ```
