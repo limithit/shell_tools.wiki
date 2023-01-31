@@ -30,7 +30,7 @@
 # systemctl enable logstash
 # systemctl enable evebox
 ```
-### vim /etc/logstash/conf.d/suricata.conf  
+### create /etc/logstash/conf.d/suricata.conf  
 ```
 cat > /etc/logstash/conf.d/suricata.conf <<EOF
 input {
@@ -153,7 +153,7 @@ EOF
     }
 ```
 
-# capture-filter.conf
+# create capture-filter.conf
 
 ```
 cat > capture-filter.conf <<EOF
