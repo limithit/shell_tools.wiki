@@ -102,6 +102,6 @@ nginx-respose-body.conf
 [Definition]
   
 failregex = ^<HOST>.*incorrect.*$
-
+#failregex = ^<HOST>.*(007|001).*$
 ignoreregex =
 ```
