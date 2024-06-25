@@ -63,20 +63,8 @@ http.cors.allow-origin: "*"
 set -x
 
 nowyear=$(date +%Y)
-year=$(date +%Y)
-two=$(expr $year - 1)
-
-zero=0
 mon=$(date +%m)
-one=$(expr $mon - 3)
+six_months_ago=$(date -d "$(date +%Y-%m-01) -6 months" +%Y.%m)
 
-if [ $one -lt 10 ]; then
-        splice=$zero$one
-else
-        splice=$one
-fi
-if [ $mon -gt 3 ]; then
-        curl -XDELETE 'http://localhost:9200/logstash*'$two'*'
-fi
-curl -XDELETE 'http://localhost:9200/logstash*'$nowyear'.'$splice'*'
+curl -XDELETE "http://localhost:9200/logstash-$six_months_ago*"
 ```
