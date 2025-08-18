@@ -103,14 +103,14 @@ filter {
 output {                                                                                                                                                                                                                                                    
   if [event_type] and [event_type] != 'stats' {                                                                                                                                                                                                             
     elasticsearch {                                                                                                                                                                                                                                         
-      hosts => "10.66.240.72"                                                                                                                                                                                                                               
+      hosts => "10.66.240.72:9200"                                                                                                                                                                                                                               
       index => "logstash-%{event_type}-%{+YYYY.MM.dd}"                                                                                                                                                                                                      
       template_overwrite => true                                                                                                                                                                                                                            
       template => "/etc/logstash/elasticsearch7-template.json"                                                                                                                                                                                              
     }                                                                                                                                                                                                                                                       
   } else {                                                                                                                                                                                                                                                  
     elasticsearch {                                                                                                                                                                                                                                         
-      hosts => "10.66.240.72"                                                                                                                                                                                                                               
+      hosts => "10.66.240.72:9200"                                                                                                                                                                                                                               
       index => "logstash-%{+YYYY.MM.dd}"                                                                                                                                                                                                                    
       template_overwrite => true                                                                                                                                                                                                                            
       template => "/etc/logstash/elasticsearch7-template.json"                                                                                                                                                                                              
@@ -162,4 +162,23 @@ EOF
 ```
 ```
 /usr/local/bin/suricata -c /usr/local/etc/suricata/suricata.yaml  -i eth0 -F /usr/local/etc/suricata/capture-filter.bpf >> /dev/null 2>&1 &
+```
+
+
+# filebeat 
+```
+[root@filebeat]# cat suricata.yml 
+filebeat.inputs:
+- type: log
+  paths:
+    - /var/log/suricata/eve.json
+  json.keys_under_root: true
+  json.add_error_key: true
+
+output.elasticsearch:
+  hosts: ["10.66.240.72:9200"]
+  index: "suricata-%{[event_type]}-%{+yyyy.MM.dd}"
+
+setup.template.enabled: false
+setup.ilm.enabled: false
 ```
