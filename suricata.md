@@ -242,3 +242,9 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
+
+Input Source | fields.service | Elasticsearch Index
+-- | -- | --
+ModSecurity logs | modsecurity | modsecurity-2025.08.18
+Suricata logs | suricata | suricata-2025.08.18
+
