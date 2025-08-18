@@ -182,3 +182,63 @@ output.elasticsearch:
 setup.template.enabled: false
 setup.ilm.enabled: false
 ```
+## multi yml
+ /etc/filebeat/filebeat.yml
+ ```
+filebeat.config.inputs:
+  enabled: true
+  path: /etc/filebeat/inputs.d/*.yml
+  reload.enabled: true
+  reload.period: 10s
+
+output.elasticsearch:
+  hosts: ["10.66.240.72:9200"]
+  index: "%{[fields.service]}-%{+yyyy.MM.dd}"
+
+setup.template.enabled: false
+setup.ilm.enabled: false
+
+ ```
+
+ /etc/filebeat/inputs.d/modsecurity.yml
+ ```
+- type: log
+  enabled: true
+  encoding: UTF-8
+  paths:
+    - /var/log/modsec_audit.log
+  json.keys_under_root: true
+  json.overwrite_keys: true
+  fields:
+    service: modsecurity
+
+ ```
+
+ /etc/filebeat/inputs.d/suricata.yml
+ ```
+- type: log
+  paths:
+    - /var/log/suricata/eve.json
+  json.keys_under_root: true
+  json.add_error_key: true
+  fields:
+    service: suricata
+
+ ```
+### filebeat.service
+```
+[Unit]
+Description=Filebeat sends log files to Logstash or directly to Elasticsearch.
+Documentation=https://www.elastic.co/products/beats/filebeat
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/filebeat -e -c /etc/filebeat/filebeat.yml
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
