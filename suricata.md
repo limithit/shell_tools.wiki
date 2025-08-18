@@ -182,8 +182,14 @@ output.elasticsearch:
 setup.template.enabled: false
 setup.ilm.enabled: false
 ```
+
+Input Source | fields.service | Elasticsearch Index
+-- | -- | --
+ModSecurity logs | modsecurity | modsecurity-2025.08.18
+Suricata logs | suricata | suricata-2025.08.18
+
 ## multi yml
- /etc/filebeat/filebeat.yml
+ `/etc/filebeat/filebeat.yml`
  ```
 filebeat.config.inputs:
   enabled: true
@@ -200,7 +206,7 @@ setup.ilm.enabled: false
 
  ```
 
- /etc/filebeat/inputs.d/modsecurity.yml
+ `/etc/filebeat/inputs.d/modsecurity.yml`
  ```
 - type: log
   enabled: true
@@ -214,7 +220,7 @@ setup.ilm.enabled: false
 
  ```
 
- /etc/filebeat/inputs.d/suricata.yml
+ `/etc/filebeat/inputs.d/suricata.yml`
  ```
 - type: log
   paths:
@@ -243,8 +249,5 @@ WantedBy=multi-user.target
 ```
 
 
-Input Source | fields.service | Elasticsearch Index
--- | -- | --
-ModSecurity logs | modsecurity | modsecurity-2025.08.18
-Suricata logs | suricata | suricata-2025.08.18
+
 
