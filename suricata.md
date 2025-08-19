@@ -207,21 +207,6 @@ setup.ilm.enabled: false
 
  ```
 
- `/etc/filebeat/inputs.d/modsecurity.yml`
- ```
-- type: log
-  enabled: true
-  encoding: UTF-8
-  paths:
-    - /var/log/modsec_audit.log
-  json.keys_under_root: true
-  json.overwrite_keys: true
-  fields:
-    service: modsecurity
-    event_type: audit
-
-
- ```
 
  `/etc/filebeat/inputs.d/suricata.yml`
  ```
