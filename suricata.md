@@ -199,7 +199,7 @@ filebeat.config.inputs:
 
 output.elasticsearch:
   hosts: ["10.66.240.72:9200"]
-  index: "%{[fields.service]}-%{+yyyy.MM.dd}"
+  index: "%{[fields.service]}-%{[event_type]}-%{+yyyy.MM.dd}"
 
 
 setup.template.enabled: false
@@ -218,6 +218,8 @@ setup.ilm.enabled: false
   json.overwrite_keys: true
   fields:
     service: modsecurity
+    event_type: audit
+
 
  ```
 
