@@ -199,7 +199,7 @@ filebeat.config.inputs:
 
 output.elasticsearch:
   hosts: ["10.66.240.72:9200"]
-  index: "%{[fields.service]}-%{[event_type]}-%{+yyyy.MM.dd}"
+  index: "%{[fields.service]}-%{+yyyy.MM.dd}"
 
 
 setup.template.enabled: false
