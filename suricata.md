@@ -188,7 +188,11 @@ Input Source | fields.service | Elasticsearch Index
 ModSecurity logs | modsecurity | modsecurity-2025.08.18
 Suricata logs | suricata | suricata-2025.08.18
 
-## multi yml
+## multi yml 
+#### tips 
+
+Since Filebeat's configuration is globally applied, the event_type field cannot be uniformly enabled. This field doesn't exist in ModSecurity logs, and only appears in Suricata logs. As a result, enabling it globally causes failures when writing to Elasticsearch.
+
  `/etc/filebeat/filebeat.yml`
  ```
 filebeat.config.inputs:
@@ -199,14 +203,25 @@ filebeat.config.inputs:
 
 output.elasticsearch:
   hosts: ["10.66.240.72:9200"]
-  index: "%{[fields.service]}-%{[event_type]}-%{+yyyy.MM.dd}"
+  index: "%{[fields.service]}-%{+yyyy.MM.dd}"
 
 
 setup.template.enabled: false
 setup.ilm.enabled: false
 
  ```
+ `/etc/filebeat/inputs.d/modsecurity.yml`
+```
+- type: log
+  enabled: true
+  encoding: UTF-8
+  paths: /var/log/modsec_audit.log
+  json.keys_under_root: true
+  json.overwrite_keys: true
+  fields:
+    service: modsecurity
 
+```
 
  `/etc/filebeat/inputs.d/suricata.yml`
  ```
