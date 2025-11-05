@@ -196,7 +196,7 @@ Since Filebeat's configuration is globally applied, the event_type field cannot 
  `/etc/filebeat/filebeat.yml`
  ```
 filebeat.config.inputs:
-  enabled: true
+  enabled: true        # #version <=8.19    ;version 9.12 remove
   path: /etc/filebeat/inputs.d/*.yml
   reload.enabled: true
   reload.period: 10s
@@ -212,7 +212,7 @@ setup.ilm.enabled: false
  ```
  `/etc/filebeat/inputs.d/modsecurity.yml`
 ```
-- type: log
+- type: log     # version <=8.19    ;version 9.12 is `type: filestream`
   enabled: true
   encoding: UTF-8
   paths: /var/log/modsec_audit.log
@@ -225,7 +225,7 @@ setup.ilm.enabled: false
 
  `/etc/filebeat/inputs.d/suricata.yml`
  ```
-- type: log
+- type: log      #version <=8.19    ;version 9.12 is `type: filestream`
   paths:
     - /var/log/suricata/eve.json
   json.keys_under_root: true
